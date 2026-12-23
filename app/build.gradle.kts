@@ -12,18 +12,9 @@ android {
         applicationId = "com.auralis.player"
         minSdk = 26
         targetSdk = 35
-        versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-        versionName = System.getenv("APP_VERSION") ?: "1.0.0"
+        versionCode = 110
+        versionName = System.getenv("APP_VERSION") ?: "1.1.0"
         ndk { abiFilters += listOf("arm64-v8a") }
-    }
-
-    signingConfigs {
-        create("release") {
-            storeFile = rootProject.file("release.keystore")
-            storePassword = "auralis123"
-            keyAlias = "auralis"
-            keyPassword = "auralis123"
-        }
     }
 
     buildTypes {
@@ -31,7 +22,6 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
         }
     }
 
